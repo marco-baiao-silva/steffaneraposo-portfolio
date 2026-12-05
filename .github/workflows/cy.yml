@@ -17,7 +17,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm CI
+        run: npm ci
 
       - name: Test
         run: npx ng test --watch=false
