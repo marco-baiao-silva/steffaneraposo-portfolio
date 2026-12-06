@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:steffaneraposo-portfolio": "node dist/steffaneraposo-portfolio/server/server.mjs",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "private": true,
   "packageManager": "npm@11.21.3",
@@ -34,8 +36,9 @@
     "@types/node": "^22.12.0",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.9",
     "jsdom": "^31.0.0",
-    "prettier": "^3.8.1",
+    "prettier": "3.10.2",
     "typescript": "~6.0.2",
     "typescript-eslint": "8.72.2",
     "vitest": "^5.0.0"
