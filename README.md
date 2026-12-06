@@ -3,7 +3,7 @@
 Personal portfolio website of Steffane Raposo, transport engineer.
 Available in Portuguese and English.
 
-**Live:** [URL, once deployed]
+**Live:** https://steffaneraposo-portfolio.stefanneraposo.workers.dev/
 
 ## Tech stack
 
