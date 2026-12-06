@@ -32,11 +32,14 @@ Open http://localhost:4200.
 
 ### Scripts
 
-| Command         | What it does                            |
-| --------------- | --------------------------------------- |
-| `npm start`     | Development server with live reload     |
-| `npm test`      | Unit tests                              |
-| `npm run build` | Production build with prerendered pages |
+| Command                | What it does                                         |
+| ---------------------- | ---------------------------------------------------- |
+| `npm start`            | Development server with live reload                  |
+| `npm test`             | Unit tests                                           |
+| `npm run build`        | Production build with prerendered pages              |
+| `npm run lint`         | Lint TypeScript and templates with ESLint            |
+| `npm run format`       | Format all files with Prettier                       |
+| `npm run format:check` | Check formatting without changing files (used in CI) |
 
 ## Project structure
 
