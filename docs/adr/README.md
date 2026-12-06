@@ -9,3 +9,4 @@ To add one, copy `0000-template.md` to the next number and fill it in.
 
 | ADR | Title | Status |
 |-----|-------|--------|
+| [0001](0001-rendering-strategy.md) | Rendering strategy | Accepted |
