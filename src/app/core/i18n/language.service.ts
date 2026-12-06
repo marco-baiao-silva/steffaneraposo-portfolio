@@ -25,4 +25,12 @@ export class LanguageService {
   });
 
   readonly labels = computed(() => LABELS[this.language()]);
+
+  readonly path = computed(() => this.url().split(/[?#]/)[0]);
+
+  pathFor(language: Language): string {
+    const segments = this.path().split('/');
+    segments[1] = language;
+    return segments.join('/');
+  }
 }

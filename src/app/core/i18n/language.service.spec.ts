@@ -44,4 +44,12 @@ describe('LanguageService', () => {
     await router.navigateByUrl('/pt');
     expect(service.labels().nav.about).toBe('Sobre');
   });
+
+  it('builds the same path in another language', async () => {
+    await router.navigateByUrl('/pt');
+    expect(service.pathFor('en')).toBe('/en');
+
+    await router.navigateByUrl('/en#projects');
+    expect(service.pathFor('pt')).toBe('/pt');
+  });
 });

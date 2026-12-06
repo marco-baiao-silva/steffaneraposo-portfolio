@@ -27,6 +27,11 @@ const pt = {
     pt: 'Português',
     en: 'English',
   },
+  meta: {
+    title: '[Nome Apelido] — Engenheira de Transportes',
+    description:
+      'Portfólio de [Nome Apelido], engenheira de transportes em Portugal: projetos, competências e experiência.',
+  },
 };
 
 export type Labels = typeof pt;
@@ -57,6 +62,11 @@ const en: Labels = {
     label: 'Language',
     pt: 'Português',
     en: 'English',
+  },
+  meta: {
+    title: '[Name Surname] — Transport Engineer',
+    description:
+      'Portfolio of [Name Surname], transport engineer in Portugal: projects, skills and experience.',
   },
 };
 
