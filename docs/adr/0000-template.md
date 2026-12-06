@@ -11,10 +11,12 @@ hosting, skills, requirements)? Keep it factual.
 ## Options considered
 
 ### Option 1: [Name]
+
 - ✅ Pros
 - ❌ Cons
 
 ### Option 2: [Name]
+
 - ✅ Pros
 - ❌ Cons
 

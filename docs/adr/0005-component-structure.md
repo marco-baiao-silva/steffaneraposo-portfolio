@@ -11,6 +11,7 @@ a header, a footer and, later, project detail pages and possibly a personal
 section (see ADR-0003).
 
 The code structure should:
+
 - Make it obvious where each piece lives, so a new section or page can be added
   without reorganizing existing code.
 - Keep sections independent, so each one can be built, reviewed and tested in
@@ -29,14 +30,18 @@ clear conventions matter more than layers of abstraction.
 ## Options considered
 
 ### Option 1: Flat structure
+
 All components in one folder (e.g. `src/app/components/`), services in another.
+
 - ✅ Simplest possible start; nothing to decide
 - ❌ Sections, pages, layout and small UI blocks end up mixed together
 - ❌ Becomes hard to navigate as pages and sections are added
 - ❌ No clear rule for where new code should go
 
 ### Option 2: By technical type
+
 Folders by kind of file: `components/`, `services/`, `models/`, `pipes/`, …
+
 - ✅ Familiar to many developers
 - ✅ Easy to find "all services" or "all models"
 - ❌ One feature is spread across several folders (its component, its model,
@@ -44,7 +49,9 @@ Folders by kind of file: `components/`, `services/`, `models/`, `pipes/`, …
 - ❌ Does not show the structure of the site itself
 
 ### Option 3: By feature, with `core` and `shared`
+
 Code grouped by what it does for the site:
+
 - `core/`: app-wide pieces used once (layout, language, content and SEO services)
 - `shared/`: small reusable UI building blocks with no knowledge of the content
 - `features/`: one folder per page or area (home with its sections, project
@@ -83,6 +90,7 @@ src/app/
 ```
 
 Rules:
+
 - **Where code goes:** used once and aware of the app → `core`; small, reusable
   and unaware of the content → `shared`; belongs to one page or area →
   `features`.

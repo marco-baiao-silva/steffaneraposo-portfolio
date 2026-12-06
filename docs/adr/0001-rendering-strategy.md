@@ -20,11 +20,13 @@ she may want to update her photo, add projects or adjust texts. These updates
 should be possible without rebuilding the site by hand.
 
 Constraints:
+
 - Hosting must be free, which in practice means static hosting (e.g. Cloudflare
   Pages or GitHub Pages) with no always-on server.
 - A first version should be online as soon as possible.
 
 What matters for visitors:
+
 - Fast loading, including on mobile networks.
 - Good search engine indexing of her name and profile.
 - Correct link previews (title, description, image) when the URL is shared.
@@ -35,8 +37,10 @@ server-side rendering setup.
 ## Options considered
 
 ### Option 1: Client-side rendering (CSR)
+
 The server sends an almost empty HTML page and the browser builds the content
 with JavaScript.
+
 - ✅ Simplest Angular setup; works on any static hosting
 - ✅ Content updates only require a new build
 - ❌ The initial HTML has no content: slower first display, especially on mobile
@@ -45,7 +49,9 @@ with JavaScript.
 - ❌ Opening a deep link or refreshing a page needs extra hosting configuration
 
 ### Option 2: Server-side rendering on every request (SSR)
+
 A Node.js server renders each page when it is requested.
+
 - ✅ Full HTML on every request: good indexing and link previews
 - ✅ Content can change without a new build
 - ❌ Needs an always-on server or serverless functions, which conflicts with the
@@ -53,9 +59,11 @@ A Node.js server renders each page when it is requested.
 - ❌ Each request costs server time, for content that is the same for everyone
 
 ### Option 3: Static prerendering at build time (SSG)
+
 Every page is rendered to HTML once, during the build, and served as static
 files. Angular then hydrates the page in the browser, so it stays fully
 interactive.
+
 - ✅ Full HTML from the start: fast display, good indexing and link previews
 - ✅ Served as plain files from a CDN: free, fast and with no server to maintain
 - ✅ Keeps all client-side interactivity (language switch, navigation, animations)
@@ -70,6 +78,7 @@ static hosting with no server to maintain. The content does not depend on the
 visitor, so rendering it once per build is enough.
 
 In practice:
+
 - The build output mode is set to static.
 - All routes use `RenderMode.Prerender` in `app.routes.server.ts`.
 - Client hydration stays enabled, so the site is fully interactive after loading.

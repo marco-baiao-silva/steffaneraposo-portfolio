@@ -9,18 +9,21 @@ The site is built as static files (see ADR-0001) and needs a host that serves
 them reliably, for free, on a custom domain with HTTPS.
 
 The hosting choice must support what earlier decisions require:
+
 - Serving prerendered HTML for every route, including detail pages (ADR-0003).
 - A redirect from the root (`/`) to the default language (ADR-0003).
 - A custom 404 page.
 - A custom domain, registered in her name, with automatic HTTPS.
 
 The development workflow also has needs:
+
 - Every merge to `main` must deploy automatically, with no manual steps.
 - Every pull request should get a preview URL, so changes can be reviewed (also
   by her) before they go live.
 - Deploy credentials must be kept as secrets, never in the repository.
 
 Possible future needs, which should not be blocked:
+
 - Small serverless functions (e.g. a contact form).
 - A content management system that triggers a rebuild when content changes.
 
@@ -29,7 +32,9 @@ The repository is public on GitHub, and CI already runs on GitHub Actions.
 ## Options considered
 
 ### Option 1: GitHub Pages
+
 Static hosting built into GitHub, deployed from a GitHub Actions workflow.
+
 - ✅ Free for public repositories; everything stays on GitHub
 - ✅ Custom domain with automatic HTTPS; custom 404 page
 - ✅ Native deploy from GitHub Actions, no extra account or secrets
@@ -40,8 +45,10 @@ Static hosting built into GitHub, deployed from a GitHub Actions workflow.
   functions for future needs
 
 ### Option 2: Cloudflare (Workers with static assets)
+
 Cloudflare's current recommended way to host static sites, deployed from
 GitHub Actions with Wrangler (or through Cloudflare's Git integration).
+
 - ✅ Requests to static assets are free and unlimited
 - ✅ Preview URLs for pull requests
 - ✅ Redirects and custom 404 handling are supported
@@ -51,7 +58,9 @@ GitHub Actions with Wrangler (or through Cloudflare's Git integration).
 - ❌ Configuration is more involved than GitHub Pages (Wrangler config file)
 
 ### Option 3: Netlify (Free plan)
+
 Static hosting with Git integration and built-in forms.
+
 - ✅ Unlimited deploy previews; built-in form handling
 - ✅ Simple redirects configuration
 - ❌ Credit-based free plan: each production deploy consumes credits, and the
@@ -60,7 +69,9 @@ Static hosting with Git integration and built-in forms.
   credit limit
 
 ### Option 4: Vercel (Hobby plan)
+
 Hosting with Git integration and preview deployments.
+
 - ✅ Preview deployments and a polished developer experience
 - ❌ The free plan is restricted to personal, non-commercial use, which leaves
   room for doubt for a site used to look for paid work
@@ -76,6 +87,7 @@ serves static files for free without usage limits that could pause the site,
 and leaves room for serverless functions later.
 
 In practice:
+
 - Deployment runs from GitHub Actions with Wrangler, so build, test and deploy
   live in one pipeline that we control and can read in the repository.
 - A `wrangler.jsonc` file in the repository configures the project: the static

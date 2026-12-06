@@ -14,6 +14,7 @@ audience is in Portugal. A Brazilian Portuguese (pt-BR) version is not planned,
 but should not be ruled out.
 
 Requirements:
+
 - Each language must have its own URL, so a recruiter can share or bookmark the
   right version, and search engines can index both (see ADR-0003).
 - Both versions must be prerendered as static HTML (see ADR-0001), including the
@@ -29,9 +30,11 @@ Requirements:
 ## Options considered
 
 ### Option 1: Angular built-in i18n (`@angular/localize`)
+
 Texts are marked in templates with `i18n` attributes, extracted to translation
 files (XLIFF) and compiled into one separate build per language
 (e.g. `/pt/` and `/en/`).
+
 - ✅ Official Angular solution, maintained with the framework
 - ✅ No runtime cost: each build already contains its language
 - ✅ Works with prerendering; each language gets its own folder and URLs
@@ -41,8 +44,10 @@ files (XLIFF) and compiled into one separate build per language
 - ❌ Builds and deploy configuration become more complex (one build per locale)
 
 ### Option 2: Runtime translation library (e.g. Transloco)
+
 Translations live in one JSON file per language and are loaded at runtime. The
 active language comes from the URL.
+
 - ✅ Simple JSON files, easy to edit by hand
 - ✅ One build; switching language is instant, without reloading the page
 - ✅ Mature library with features such as lazy loading and pluralization
@@ -52,10 +57,12 @@ active language comes from the URL.
   data files anyway
 
 ### Option 3: Own lightweight solution
+
 The language comes from the URL (`/:lang/...`). Content is read from
 per-language data files (see the content source ADR), and the few fixed labels
 live in a small typed dictionary per language. Dates are formatted with
 Angular's locale-aware pipes.
+
 - ✅ No extra dependency; the whole mechanism is a few small, testable files
 - ✅ Content and labels follow the same simple model
 - ✅ TypeScript checks that every label exists in both languages
@@ -71,6 +78,7 @@ text is content that already lives in per-language data files, and the few
 remaining labels do not justify a framework or a third-party library.
 
 In practice:
+
 - Supported languages are a fixed TypeScript type: `'pt' | 'en'`. Portuguese
   (`pt-PT`) is the default.
 - The active language comes from the first segment of the URL (`/pt/...`,
