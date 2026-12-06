@@ -11,3 +11,4 @@ To add one, copy `0000-template.md` to the next number and fill it in.
 |-----|-------|--------|
 | [0001](0001-rendering-strategy.md) | Rendering strategy | Accepted |
 | [0002](0002-internationalization.md) | Internationalization (PT/EN) | Accepted |
+| [0003](0003-routing-and-urls.md) | Routing and URL structure | Accepted |
