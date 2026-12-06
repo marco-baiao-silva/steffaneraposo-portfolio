@@ -1,0 +1,25 @@
+import { computed, inject, Injectable } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { DEFAULT_LANGUAGE, isLanguage, Language } from './language';
+
+@Injectable({ providedIn: 'root' })
+export class LanguageService {
+  private readonly router = inject(Router);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    {
+      initialValue: this.router.url,
+    },
+  );
+
+  readonly language = computed<Language>(() => {
+    const firstSegment = this.url().split(/[/?#]/)[1];
+    return isLanguage(firstSegment) ? firstSegment : DEFAULT_LANGUAGE;
+  });
+}

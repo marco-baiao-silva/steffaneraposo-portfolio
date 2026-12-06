@@ -1,0 +1,39 @@
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { LanguageService } from './language.service';
+
+@Component({ template: '' })
+class DummyPage {}
+
+describe('LanguageService', () => {
+  let router: Router;
+  let service: LanguageService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([
+          { path: ':lang', component: DummyPage },
+          { path: ':lang/:page', component: DummyPage },
+          { path: '**', component: DummyPage },
+        ]),
+      ],
+    });
+    router = TestBed.inject(Router);
+    service = TestBed.inject(LanguageService);
+  });
+
+  it('reads the language from the first URL segment', async () => {
+    await router.navigateByUrl('/en');
+    expect(service.language()).toBe('en');
+
+    await router.navigateByUrl('/pt/projetos');
+    expect(service.language()).toBe('pt');
+  });
+
+  it('falls back to the default language for unknown segments', async () => {
+    await router.navigateByUrl('/xyz');
+    expect(service.language()).toBe('pt');
+  });
+});
