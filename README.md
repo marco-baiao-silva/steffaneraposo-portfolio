@@ -1,59 +1,72 @@
-# SteffaneraposoPortfolio
+# Steffane Raposo — Personal Website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Personal portfolio website of Steffane Raposo, transport engineer.
+Available in Portuguese and English.
 
-## Development server
+**Live:** [URL, once deployed]
 
-To start a local development server, run:
+## Tech stack
 
-```bash
-ng serve
-```
+- [Angular](https://angular.dev) with static prerendering (SSG)
+- TypeScript, SCSS
+- Content in JSON files validated with Zod
+- Hosted on Cloudflare (Workers with static assets)
+- CI/CD with GitHub Actions
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting started
 
-## Code scaffolding
+### Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js, version in [`.node-version`](.node-version)
+  (with [fnm](https://github.com/Schniz/fnm), it switches automatically)
+- npm (comes with Node.js)
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Install and run
 
 ```bash
-ng build
+npm ci
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open http://localhost:4200.
 
-## Running unit tests
+### Scripts
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Command | What it does |
+|---|---|
+| `npm start` | Development server with live reload |
+| `npm test` | Unit tests |
+| `npm run build` | Production build with prerendered pages |
 
-```bash
-ng test
+## Project structure
+
+```
+src/
+  app/
+    core/       app-wide layout and services (i18n, content, SEO)
+    shared/     reusable UI building blocks
+    features/   pages and their sections
+  content/      site content per language (pt, en)
+public/         images and CV files, copied as-is
+docs/adr/       architecture decision records
 ```
 
-## Running end-to-end tests
+## Workflow
 
-For end-to-end (e2e) testing, run:
+- `main` is protected: changes go through pull requests only.
+- One branch per change, named by type: `feat/…`, `fix/…`, `docs/…`, `ci/…`,
+  `chore/…`.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org).
+- CI runs tests and the build on every pull request; it must pass before merging.
+- Pull requests are squash-merged and reference their issue (`Closes #N`).
+- Commits are signed.
 
-```bash
-ng e2e
-```
+## Architecture decisions
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Main technical decisions are documented in [`docs/adr`](docs/adr/README.md).
 
-## Additional Resources
+## License
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The source code is licensed under the [MIT License](LICENSE).
+The site content (texts, photos, images and CV) belongs to [Her Name]
+and is not covered by this license.
