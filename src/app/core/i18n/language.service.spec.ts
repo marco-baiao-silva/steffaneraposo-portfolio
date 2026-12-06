@@ -36,4 +36,12 @@ describe('LanguageService', () => {
     await router.navigateByUrl('/xyz');
     expect(service.language()).toBe('pt');
   });
+
+  it('exposes the labels for the current language', async () => {
+    await router.navigateByUrl('/en');
+    expect(service.labels().nav.about).toBe('About');
+
+    await router.navigateByUrl('/pt');
+    expect(service.labels().nav.about).toBe('Sobre');
+  });
 });

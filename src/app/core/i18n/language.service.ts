@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { DEFAULT_LANGUAGE, isLanguage, Language } from './language';
+import { LABELS } from './labels';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
@@ -22,4 +23,6 @@ export class LanguageService {
     const firstSegment = this.url().split(/[/?#]/)[1];
     return isLanguage(firstSegment) ? firstSegment : DEFAULT_LANGUAGE;
   });
+
+  readonly labels = computed(() => LABELS[this.language()]);
 }
