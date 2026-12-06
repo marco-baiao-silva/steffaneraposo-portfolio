@@ -32,10 +32,10 @@ Open http://localhost:4200.
 
 ### Scripts
 
-| Command | What it does |
-|---|---|
-| `npm start` | Development server with live reload |
-| `npm test` | Unit tests |
+| Command         | What it does                            |
+| --------------- | --------------------------------------- |
+| `npm start`     | Development server with live reload     |
+| `npm test`      | Unit tests                              |
 | `npm run build` | Production build with prerendered pages |
 
 ## Project structure

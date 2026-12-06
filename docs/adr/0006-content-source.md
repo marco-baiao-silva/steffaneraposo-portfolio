@@ -15,6 +15,7 @@ first the developer will make these changes, but she may later want to edit
 content herself, without touching code or Git.
 
 Constraints from earlier decisions:
+
 - Pages are prerendered at build time (ADR-0001), so all content must be
   available during the build.
 - Hosting is static and free (ADR-0004); there is no server or database.
@@ -30,8 +31,10 @@ committed, because everything in Git history is permanent.
 ## Options considered
 
 ### Option 1: Typed TypeScript data files in the repository
+
 One TypeScript file per language (e.g. `content/pt.ts`, `content/en.ts`)
 exporting the content as constants that must satisfy shared content types.
+
 - ✅ The compiler checks structure and completeness: a missing field or
   translation fails the build
 - ✅ Content is available at build time with a simple import; no extra tooling
@@ -41,8 +44,10 @@ exporting the content as constants that must satisfy shared content types.
   require converting the content first
 
 ### Option 2: JSON or YAML data files in the repository, validated by a schema
+
 Content in plain data files per language, checked against a schema in CI and
 read through typed models in the app.
+
 - ✅ Plain data that a Git-based CMS (e.g. Decap CMS) can edit directly later,
   giving her an editing interface with no server or database
 - ✅ Versioned and reviewed in pull requests, like code
@@ -53,8 +58,10 @@ read through typed models in the app.
   (unless the editor is configured with the schema)
 
 ### Option 3: Hosted headless CMS (e.g. Sanity, Storyblok, Contentful)
+
 Content edited in a hosted CMS and fetched from its API during the build; a
 webhook triggers a new deployment when content changes.
+
 - ✅ A polished editing interface for her, including image management
 - ✅ Content changes do not require a developer
 - ❌ External dependency with its own account, API tokens and free-tier limits
@@ -63,8 +70,10 @@ webhook triggers a new deployment when content changes.
   of this size
 
 ### Option 4: Own backend API with a database
+
 A dedicated service (e.g. Quarkus with PostgreSQL) storing the content and
 serving it through an API, with an admin interface.
+
 - ✅ Full control, and a full-stack showcase project
 - ❌ Requires hosting a server and a database, which conflicts with free static
   hosting (ADR-0004)
@@ -80,6 +89,7 @@ catches errors before deployment, and leaves a direct path to a Git-based CMS
 if she wants to edit content herself, without adding a server or database.
 
 In practice:
+
 - Content lives in `src/content/`, one folder per language:
   `src/content/pt/` and `src/content/en/`. Each folder holds one file per
   content area (`profile.json`, `skills.json`, `experience.json`,
