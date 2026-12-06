@@ -19,9 +19,13 @@ export class LanguageService {
     },
   );
 
+  private readonly firstSegment = computed(() => this.url().split(/[/?#]/)[1]);
+
+  readonly hasLanguage = computed(() => isLanguage(this.firstSegment()));
+
   readonly language = computed<Language>(() => {
-    const firstSegment = this.url().split(/[/?#]/)[1];
-    return isLanguage(firstSegment) ? firstSegment : DEFAULT_LANGUAGE;
+    const segment = this.firstSegment();
+    return isLanguage(segment) ? segment : DEFAULT_LANGUAGE;
   });
 
   readonly labels = computed(() => LABELS[this.language()]);

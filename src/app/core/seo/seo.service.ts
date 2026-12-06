@@ -17,6 +17,16 @@ export class SeoService {
       const language = this.languageService.language();
       const labels = this.languageService.labels();
 
+      if (!this.languageService.hasLanguage()) {
+        this.document.documentElement.lang = LOCALES[DEFAULT_LANGUAGE];
+        this.title.setTitle('Página não encontrada · Page not found');
+        this.meta.updateTag({ name: 'robots', content: 'noindex' });
+        this.meta.removeTag('name="description"');
+        this.removeLinks('link[rel="alternate"][hreflang], link[rel="canonical"]');
+        return;
+      }
+      this.meta.removeTag('name="robots"');
+
       this.document.documentElement.lang = LOCALES[language];
       this.title.setTitle(labels.meta.title);
       this.meta.updateTag({ name: 'description', content: labels.meta.description });

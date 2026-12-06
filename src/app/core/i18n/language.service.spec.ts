@@ -52,4 +52,12 @@ describe('LanguageService', () => {
     await router.navigateByUrl('/en#projects');
     expect(service.pathFor('pt')).toBe('/pt');
   });
+
+  it('knows whether the URL has a language', async () => {
+    await router.navigateByUrl('/en');
+    expect(service.hasLanguage()).toBe(true);
+
+    await router.navigateByUrl('/xyz');
+    expect(service.hasLanguage()).toBe(false);
+  });
 });
