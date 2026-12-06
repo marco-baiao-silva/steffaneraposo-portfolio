@@ -9,7 +9,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "postbuild": "node scripts/copy-404.mjs"
   },
   "private": true,
   "packageManager": "npm@11.21.3",
