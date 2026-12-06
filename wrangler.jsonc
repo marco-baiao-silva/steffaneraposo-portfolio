@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "steffaneraposo-portfolio",
+  "compatibility_date": "2026-12-06",
+  "assets": {
+    "directory": "./dist/steffaneraposo-portfolio/browser",
+    "not_found_handling": "404-page",
+  },
+}
